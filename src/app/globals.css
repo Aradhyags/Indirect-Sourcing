@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #111111;
+
+  --brand-50: #f0f4ff;
+  --brand-100: #e0e7ff;
+  --brand-200: #c7d2fe;
+  --brand-300: #a5b4fc;
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-800: #3730a3;
+  --brand-900: #312e81;
+  --brand-950: #1e1b4b;
+
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --shadow-glass: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  --background: #0f1115;
+  --foreground: #f8fafc;
+  --glass-bg: rgba(15, 17, 21, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PORTAL THEMES - Unique color identities for each portal type
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Aggregator Theme - Emerald/Teal (Enterprise Hub) */
+.theme-aggregator {
+  --portal-50: #ecfdf5;
+  --portal-100: #d1fae5;
+  --portal-200: #a7f3d0;
+  --portal-300: #6ee7b7;
+  --portal-400: #34d399;
+  --portal-500: #10b981;
+  --portal-600: #059669;
+  --portal-700: #047857;
+  --portal-accent: #14b8a6;
+  --portal-gradient: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+  --portal-glass: rgba(16, 185, 129, 0.05);
+  --portal-glass-hover: rgba(16, 185, 129, 0.1);
+  --portal-border: rgba(16, 185, 129, 0.2);
+  --portal-border-hover: rgba(16, 185, 129, 0.4);
+  --portal-glow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Customer Theme - Sky/Cyan (Procurement Portal) */
+.theme-customer {
+  --portal-50: #f0f9ff;
+  --portal-100: #e0f2fe;
+  --portal-200: #bae6fd;
+  --portal-300: #7dd3fc;
+  --portal-400: #38bdf8;
+  --portal-500: #0ea5e9;
+  --portal-600: #0284c7;
+  --portal-700: #0369a1;
+  --portal-accent: #06b6d4;
+  --portal-gradient: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+  --portal-glass: rgba(14, 165, 233, 0.05);
+  --portal-glass-hover: rgba(14, 165, 233, 0.1);
+  --portal-border: rgba(14, 165, 233, 0.2);
+  --portal-border-hover: rgba(14, 165, 233, 0.4);
+  --portal-glow: 0 0 20px rgba(14, 165, 233, 0.3);
+}
+
+/* Vendor Theme - Amber/Orange (Supplier Gateway) */
+.theme-vendor {
+  --portal-50: #fffbeb;
+  --portal-100: #fef3c7;
+  --portal-200: #fde68a;
+  --portal-300: #fcd34d;
+  --portal-400: #fbbf24;
+  --portal-500: #f59e0b;
+  --portal-600: #d97706;
+  --portal-700: #b45309;
+  --portal-accent: #f97316;
+  --portal-gradient: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  --portal-glass: rgba(245, 158, 11, 0.05);
+  --portal-glass-hover: rgba(245, 158, 11, 0.1);
+  --portal-border: rgba(245, 158, 11, 0.2);
+  --portal-border-hover: rgba(245, 158, 11, 0.4);
+  --portal-glow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+@theme {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  --shadow-glass: var(--shadow-glass);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.glass-panel {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+.premium-gradient {
+  background: linear-gradient(135deg, var(--brand-500) 0%, var(--brand-700) 100%);
+  color: white;
+}
+
+.interactive-card {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interactive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PORTAL UTILITY CLASSES - Use with theme-* parent class
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Portal badge - header identifier */
+.portal-badge {
+  background: var(--portal-glass);
+  border: 1px solid var(--portal-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+
+/* Portal text colors */
+.portal-text {
+  color: var(--portal-400);
+}
+
+.portal-text-dim {
+  color: var(--portal-500);
+}
+
+.portal-text-bright {
+  color: var(--portal-300);
+}
+
+/* Portal active/selected state */
+.portal-active {
+  background: var(--portal-glass);
+  color: var(--portal-400);
+}
+
+.portal-active-hover:hover {
+  background: var(--portal-glass-hover);
+}
+
+/* Portal gradient background */
+.portal-gradient {
+  background: var(--portal-gradient);
+  color: white;
+}
+
+/* Portal border accents */
+.portal-border {
+  border-color: var(--portal-border);
+}
+
+.portal-border-left {
+  border-left: 4px solid var(--portal-500);
+}
+
+/* Portal glow effect */
+.portal-glow {
+  box-shadow: var(--portal-glow);
+}
+
+/* Portal button styles */
+.portal-btn {
+  background: var(--portal-glass);
+  border: 1px solid var(--portal-border);
+  color: var(--portal-400);
+  transition: all 0.2s ease;
+}
+
+.portal-btn:hover {
+  background: var(--portal-glass-hover);
+  border-color: var(--portal-border-hover);
+}
+
+/* Portal sidebar specific */
+.portal-sidebar {
+  border-right: 1px solid var(--portal-border);
+}
